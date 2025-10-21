@@ -1,0 +1,12 @@
+name: mlflow-quickstart
+
+conda_env: conda.yaml
+
+entry_points:
+  main:
+    parameters:
+      n_estimators: {type: int, default: 100}
+      max_depth: {type: int, default: 5}
+      random_state: {type: int, default: 42}
+    command: >
+      python -c "from train import main; main({n_estimators}, {max_depth}, {random_state})"
